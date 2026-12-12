@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "UAE FinTech, HR & Compliance APIs (Gratuity, IBAN, FTA TRN, VAT & Holidays)",
+    "description": "Ready-to-run Postman Collection for UAE Federal Decree-Law 33/2021 Gratuity, CBUAE IBAN Mod-97 Validator, 15-Digit FTA TRN, 5% VAT, and UAE Sat-Sun Holidays + Hijri Converter (EN/AR).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://uae-api.rajrules21.workers.dev",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Calculate UAE Gratuity (Decree-Law 33/2021)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"monthly_basic_salary_aed\": 12000,\n  \"start_date\": \"2020-03-01\",\n  \"end_date\": \"2026-11-25\",\n  \"unpaid_leave_days\": 5,\n  \"separation_type\": \"RESIGNATION\",\n  \"pending_leave_encashment_days\": 10,\n  \"lang\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/gratuity/v1/calculate",
+          "host": ["{{baseUrl}}"],
+          "path": ["gratuity", "v1", "calculate"]
+        }
+      }
+    },
+    {
+      "name": "Verify UAE IBAN + CBUAE Bank Lookup",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/vat-iban/v1/verify-iban?iban=AE070331234567890123456&lang=en",
+          "host": ["{{baseUrl}}"],
+          "path": ["vat-iban", "v1", "verify-iban"],
+          "query": [
+            { "key": "iban", "value": "AE070331234567890123456" },
+            { "key": "lang", "value": "en" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Verify 15-Digit UAE FTA TRN",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/vat-iban/v1/verify-trn?trn=100123456789012&lang=en",
+          "host": ["{{baseUrl}}"],
+          "path": ["vat-iban", "v1", "verify-trn"],
+          "query": [
+            { "key": "trn", "value": "100123456789012" },
+            { "key": "lang", "value": "en" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Calculate 5% UAE VAT Breakdown",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount_aed\": 1000,\n  \"mode\": \"EXCLUSIVE\",\n  \"vat_rate_pct\": 5,\n  \"lang\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/vat-iban/v1/vat/calculate",
+          "host": ["{{baseUrl}}"],
+          "path": ["vat-iban", "v1", "vat", "calculate"]
+        }
+      }
+    },
+    {
+      "name": "Check UAE Working Day & Settlement Status",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/holidays/v1/day-status?target_date=2026-12-02&lang=en",
+          "host": ["{{baseUrl}}"],
+          "path": ["holidays", "v1", "day-status"],
+          "query": [
+            { "key": "target_date", "value": "2026-12-02" },
+            { "key": "lang", "value": "en" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "List Official UAE Public Holidays (2026)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/holidays/v1/holidays?year=2026&lang=en",
+          "host": ["{{baseUrl}}"],
+          "path": ["holidays", "v1", "holidays"],
+          "query": [
+            { "key": "year", "value": "2026" },
+            { "key": "lang", "value": "en" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Convert Gregorian to Hijri Date",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/holidays/v1/hijri-convert?gregorian_date=2026-12-02",
+          "host": ["{{baseUrl}}"],
+          "path": ["holidays", "v1", "hijri-convert"],
+          "query": [{ "key": "gregorian_date", "value": "2026-12-02" }]
+        }
+      }
+    }
+  ]
+}
